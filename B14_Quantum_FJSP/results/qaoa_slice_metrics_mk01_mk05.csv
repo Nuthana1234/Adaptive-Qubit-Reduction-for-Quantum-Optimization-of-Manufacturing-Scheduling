@@ -1,0 +1,16 @@
+source_instance,slice_name,horizon,method,logical_qubits,simulated_on_aer,transpiled_depth,estimated_parallel_depth,two_qubit_gates,total_gates,qaoa_runtime_sec,feasible_shot_pct,qaoa_best_makespan,qaoa_feasible,cpsat_makespan,cpsat_feasible
+MK01,mk01_slice_2j_2o,7,A. Original,31,False,,66,598,784,0.0,0.0,,False,7,True
+MK01,mk01_slice_2j_2o,7,B. Static Pruning,11,True,24.0,24,56,111,1.8729,4.59,7.0,True,7,True
+MK01,mk01_slice_2j_2o,7,D. Proposed Adaptive Propagation,9,True,20.0,20,30,75,1.3658,11.91,7.0,True,7,True
+MK02,mk02_slice_2j_2o,6,A. Original,49,False,,76,1276,1570,0.0,0.0,,False,6,True
+MK02,mk02_slice_2j_2o,6,B. Static Pruning,11,True,20.0,20,52,107,2.0808,11.72,6.0,True,6,True
+MK02,mk02_slice_2j_2o,6,D. Proposed Adaptive Propagation,11,True,20.0,20,52,107,2.423,11.72,6.0,True,6,True
+MK03,mk03_slice_2j_2o,20,A. Original,93,False,,144,4432,4990,0.0,0.0,,False,20,True
+MK03,mk03_slice_2j_2o,20,B. Static Pruning,30,False,,68,594,774,0.0,0.0,,False,20,True
+MK03,mk03_slice_2j_2o,20,D. Proposed Adaptive Propagation,29,False,,66,540,714,0.0,0.0,,False,20,True
+MK04,mk04_slice_2j_2o,12,A. Original,48,False,,66,1012,1300,0.0,0.0,,False,12,True
+MK04,mk04_slice_2j_2o,12,B. Static Pruning,29,False,,58,540,714,0.0,0.0,,False,12,True
+MK04,mk04_slice_2j_2o,12,D. Proposed Adaptive Propagation,29,False,,58,540,714,0.0,0.0,,False,12,True
+MK05,mk05_slice_2j_2o,17,A. Original,80,False,,134,3600,4080,0.0,0.0,,False,15,True
+MK05,mk05_slice_2j_2o,17,B. Static Pruning,35,False,,48,536,746,0.0,0.0,,False,15,True
+MK05,mk05_slice_2j_2o,17,D. Proposed Adaptive Propagation,31,False,,46,404,590,0.0,0.0,,False,15,True
