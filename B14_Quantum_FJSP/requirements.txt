@@ -1,0 +1,95 @@
+# ==============================================================================
+# B14 Final-Year Project - Python Dependencies & Imported Modules Reference
+# Project: Adaptive Constraint-Propagation-Based Variable Reduction for
+#          Quantum Optimization of Flexible Job-Shop Scheduling (FJSP)
+# Tested Python Version: 3.13.5
+# Install: python -m pip install -r requirements.txt
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. THIRD-PARTY PACKAGES (Installed via pip)
+# ------------------------------------------------------------------------------
+
+# numpy (tested: 2.2.6)
+# Imported in: optimization/qubo_builder.py, optimization/qaoa_solver.py,
+#              evaluation/visualization.py, tests/test_phase3_qubo.py,
+#              tests/test_phase4_qaoa.py
+# Use: Dense QUBO matrix operations, angle/vector arrays, CVaR/energy math,
+#      random bitstring sampling in tests, and bar-chart coordinates.
+numpy>=2.0.0
+
+# pandas (tested: 2.3.3)
+# Imported in: data/dataset_loader.py, reduction/adaptive_reduction.py,
+#              optimization/qubo_builder.py, evaluation/metrics.py,
+#              notebooks/B14_Quantum_FJSP_Walkthrough.ipynb
+# Use: Tabular display of MK01-MK05 operations/machines, 4-method comparison
+#      tables, and CSV export of benchmark & QAOA slice evaluation metrics.
+pandas>=2.2.0
+
+# scipy (tested: 1.16.2)
+# Imported in: optimization/qaoa_solver.py (scipy.optimize.minimize)
+# Use: Classical COBYLA optimization loop for tuning QAOA angles (gamma, beta)
+#      against CVaR energy on AerSimulator.
+scipy>=1.14.0
+
+# matplotlib (tested: 3.10.6)
+# Imported in: evaluation/visualization.py, docs/generate_uml_pdf.py
+# Use: Generating PNG benchmark comparison charts, the MK01 OR-Tools CP-SAT
+#      Gantt chart, and the multi-page vector UML PDF (B14_UML_Diagrams.pdf).
+matplotlib>=3.9.0
+
+# ortools (tested: 9.15.6755)
+# Imported in: evaluation/benchmark_runner.py (ortools.sat.python.cp_model)
+# Use: Classical CP-SAT reference solver across MK01-MK05 for optimal/reference
+#      makespans, lower bounds, and solver runtime comparison.
+ortools>=9.11
+
+# qiskit (tested: 2.6.3)
+# Imported in: optimization/qaoa_solver.py (QuantumCircuit, transpile, ParameterVector)
+# Use: Building parameterized p-layer QAOA quantum circuits (H, RZ, RZZ, RX,
+#      measurements) and transpiling circuits for simulation.
+qiskit>=1.3.0
+
+# qiskit-aer (tested: 0.18.4)
+# Imported in: optimization/qaoa_solver.py (qiskit_aer.AerSimulator)
+# Use: Local shot-based quantum circuit simulation for small FJSP and real
+#      MK01-MK05 2-job slice QAOA optimization.
+qiskit-aer>=0.15.0
+
+# qiskit-optimization (tested: 0.7.0)
+# Required stack dependency for QUBO/QAOA workflow compatibility.
+qiskit-optimization>=0.6.1
+
+# pytest (tested: 9.1.1)
+# Imported in: tests/test_dataset_loader.py, tests/test_phase2_reduction.py
+# Use: Automated unit and integration test suite across Phases 1-5.
+pytest>=8.0.0
+
+# ipykernel (tested: 7.3.0)
+# Use: Jupyter kernel execution for notebooks/B14_Quantum_FJSP_Walkthrough.ipynb.
+ipykernel>=6.29.0
+
+# ------------------------------------------------------------------------------
+# 2. PYTHON STANDARD LIBRARY MODULES (Built into Python 3.13 - no pip install)
+# ------------------------------------------------------------------------------
+# __future__   : Postponed evaluation of type annotations across all modules.
+# argparse     : CLI flags (--instance, --demo-small, --mk01-slice, etc.).
+# bisect       : O(N log N) interval overlap counting in analyze_fjsp_qubo_structure().
+# collections  : defaultdict for grouping variables, Ising terms, and QUBO entries.
+# dataclasses  : Frozen/typed data models (FJSPInstance, QUBOModel, QAOAResult, etc.).
+# heapq        : Priority queue for event-driven single-machine preemptive EDD pruning.
+# json         : Parsing Brandimarte .json benchmark files and test fixtures.
+# pathlib      : Cross-platform file/directory paths (Datasets, results, docs).
+# sys          : Adding B14_Quantum_FJSP root to sys.path for direct script runs.
+# time         : High-resolution perf_counter() timing for preprocessing, QUBO, & solvers.
+# typing       : Static type hints (Sequence, Callable, Any, TYPE_CHECKING).
+
+# ------------------------------------------------------------------------------
+# 3. INTERNAL PROJECT PACKAGES (Inside B14_Quantum_FJSP/)
+# ------------------------------------------------------------------------------
+# data         : dataset_loader.py — JSON/TXT loading, 0-index & spec validation.
+# reduction    : variable_generator.py, static_pruning.py,
+#                constraint_propagation.py, adaptive_reduction.py — Horizon & pruning.
+# optimization : qubo_builder.py, qaoa_solver.py, solution_decoder.py — QUBO & QAOA.
+# validation   : schedule_validator.py — Assignment, precedence, capacity & makespan checks.
+# evaluation   : benchmark_runner.py, metrics.py, visualization.py — CP-SAT, CSV & plots.
